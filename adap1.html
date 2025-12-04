@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="kz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptiv1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+        h2 {
+            color: #333;
+            margin: 30px 0 15px;
+            font-size: 1.3rem;
+        }
+        .task {
+            background: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .menu {
+            display: flex;
+            justify-content: space-between;
+            list-style: none;
+            gap: 15px;
+        }
+        .menu li {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .card {
+            flex: 1;
+            min-width: 200px;
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #007bff;
+            font-weight: bold;
+        }
+        .center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            background: #e8f4f8;
+            border-radius: 8px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .chat {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 500px;
+        }
+        .message {
+            padding: 12px 15px;
+            border-radius: 10px;
+            max-width: 70%;
+            word-wrap: break-word;
+        }
+        .message.left {
+            align-self: flex-start;
+            background: #f0f0f0;
+            color: #333;
+        }
+        .message.right {
+            align-self: flex-end;
+            background: #007bff;
+            color: white;
+        }
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .photo-item {
+            aspect-ratio: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .layout {
+            display: grid;
+            grid-template-areas:
+                "header header"
+                "sidebar main"
+                "footer footer";
+            grid-template-columns: 200px 1fr;
+            grid-template-rows: auto auto auto;
+            gap: 15px;
+            min-height: 400px;
+        }
+        .layout > div {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .header {
+            grid-area: header;
+            background: #007bff;
+            color: white;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        .sidebar {
+            grid-area: sidebar;
+            background: #f8f9fa;
+        }
+        .sidebar ul {
+            list-style: none;
+        }
+        .sidebar li {
+            padding: 10px;
+            background: #e8f4f8;
+            margin-bottom: 8px;
+            border-radius: 5px;
+        }
+        .main {
+            grid-area: main;
+        }
+        .main h3 {
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+        .main p {
+            color: #666;
+        }
+        .footer {
+            grid-area: footer;
+            background: #007bff;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+        }
+        .profile {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 20px;
+            align-items: center;
+            max-width: 600px;
+        }
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .profile-info h3 {
+            color: #007bff;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        .profile-info p {
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .auto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        .grid-card {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #007bff;
+            font-weight: bold;
+        }
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.1rem;
+            }
+            .menu {
+                flex-direction: column;
+            }
+
+            .menu li {
+                width: 100%;
+            }
+            .cards {
+                flex-direction: column;
+            }
+
+            .card {
+                width: 100%;
+                min-width: 100%;
+            }
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .layout {
+                grid-template-areas:
+                    "header"
+                    "main"
+                    "sidebar"
+                    "footer";
+                grid-template-columns: 1fr;
+            }
+            .profile {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .avatar {
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            .task {
+                padding: 15px;
+            }
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+            .message {
+                max-width: 90%;
+            }
+            .auto-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Adaptive Tasks</h1>
+
+        <div class="task">
+            <h2>1-тапсырма: Горизонталды меню (Flex)</h2>
+            <ul class="menu">
+                <li>one</li>
+                <li>two</li>
+                <li>three</li>
+                <li>four</li>
+            </ul>
+        </div>
+
+        <div class="task">
+            <h2>2-тапсырма: Карточкалар (Flex)</h2>
+            <div class="cards">
+                <div class="card">Card 1</div>
+                <div class="card">Card 2</div>
+                <div class="card">Card 3</div>
+                <div class="card">Card 4</div>
+            </div>
+        </div>
+
+        <div class="task">
+            <h2>3-тапсырма: Орталық блок (Flex)</h2>
+            <div class="center">Hello world</div>
+        </div>
+
+        <div class="task">
+            <h2>4-тапсырма: Чат (Flex)</h2>
+            <div class="chat">
+                <div class="message left">Hi bro</div>
+                <div class="message right">Hello</div>
+                <div class="message left">How are you?</div>
+            </div>
+        </div>
+
+        <div class="task">
+            <h2>CSS Grid 1-тапсырма: Фотосетка</h2>
+            <div class="photo-grid">
+                <div class="photo-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=4a4408a2f7cd69c3368a7945b2c727e999c3214f-16292262-images-thumbs&n=13" alt="Велосипед 1">
+                </div>
+                <div class="photo-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=c719a0de4d95230750f871bbccbd0f680411261b-4825704-images-thumbs&n=13" alt="Велосипед 2">
+                </div>
+                <div class="photo-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=1ba37be10f53714ceb7cd9e53fca06b053b51237-5042014-images-thumbs&n=13" alt="Велосипед 3">
+                </div>
+                <div class="photo-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=71f0682b0843da2133c6f7b57bc407d59abd31c4-17806471-images-thumbs&n=13" alt="Велосипед 4">
+                </div>
+                <div class="photo-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=abfdce33349d07bda8ad6b73512b6f92bcbbfe30-5873280-images-thumbs&n=13" alt="Велосипед 5">
+                </div>
+                <div class="photo-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=ffdf62b34e725ba62b6da436c163d31658286f44-4033630-images-thumbs&n=13" alt="Велосипед 6">
+                </div>
+                <div class="photo-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=415c0d0d58561ed0edef2eb78131597ef844ff8c-4568831-images-thumbs&n=13" alt="Велосипед 7">
+                </div>
+                <div class="photo-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=f86ed817f2ba2aca27eabb468cd8eda7efa3bb63-5360050-images-thumbs&n=13" alt="Велосипед 8">
+                </div>
+                <div class="photo-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=d3ae20ead79348d0731f055e141a1b2519fd0e01-4546420-images-thumbs&n=13" alt="Велосипед 9">
+                </div>
+            </div>
+        </div>
+
+        <div class="task">
+            <h2>CSS Grid 2-тапсырма: Лэндинг макеті</h2>
+            <div class="layout">
+                <div class="header">Header</div>
+                <div class="sidebar">
+                    <ul>
+                        <li>Sidebar 1</li>
+                        <li>Sidebar 2</li>
+                        <li>Sidebar 3</li>
+                    </ul>
+                </div>
+                <div class="main">
+                    <h3>Main</h3>
+                    <p>Бұл негізгі контент аймағы. Лэндинг макетінің орталық бөлігі.</p>
+                </div>
+                <div class="footer">Footer</div>
+            </div>
+        </div>
+
+        <div class="task">
+            <h2>CSS Grid 3-тапсырма: Профиль карточкасы</h2>
+            <div class="profile">
+                <div class="avatar">
+                    <img src="https://avatars.mds.yandex.net/i?id=bc98cd4f2908b414ceaa0e5b370f3c566b64dd48-15415022-images-thumbs&n=13" alt="Профиль сурет">
+                </div>
+                <div class="profile-info">
+                    <h3>Kur0chka_15</h3>
+                    <p>Разработчик Программного Обеспечения</p>
+                    <p>Алматы, Қазақстан</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="task">
+            <h2>CSS Grid 4-тапсырма: Адаптивті карточкалар торы</h2>
+            <div class="auto-grid">
+                <div class="grid-card">1 card</div>
+                <div class="grid-card">2 card</div>
+                <div class="grid-card">3 card</div>
+                <div class="grid-card">4 card</div>
+            </div>
+        </div>
+
+        <div style="height: 30px;"></div>
+    </div>
+</body>
+</html>
